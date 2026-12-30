@@ -1,0 +1,5 @@
+Package: com.local.tomatoautomore
+Name: TomatoAutoMore
+Version: 1.9.7
+Architecture: iphoneos-arm
+Description: 1.8.0基础上新增：分数下方XX人点评且分数/人点评可点进评论区(clickMoreAction)、万字按createStatus变色、字数自适应单位、评分0显示暂无评分。fat dylib
