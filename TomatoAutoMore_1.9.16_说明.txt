@@ -1,0 +1,23 @@
+TomatoAutoMore 1.9.16
+
+【本版改动】
+只改 TAMExpand：删除 kTargetHKey 高度冻结，改为每次布局幂等重算、只增不减。
+  - 旧：第一次量 tv.contentSize.height 就写死冻结 H，之后已达冻结值直接 return；
+        网络波动导致量早了，简介补齐后窗口再也不长高，表现为只显示一部分。
+  - 新：每次 setFrame:/layoutSubviews 现算 H = MIN(top + contentH + kInset, supH - 40)，
+        只在 H > 当前高度 + 1 时增高。日志证实弹窗 setFrame: 高频触发，
+        内容一补齐下一次布局就会把窗口推到正确高度。
+
+【相对 1.9.15 的收益 / 亏损】
+收益：网络波动量早了可自愈，不再永久裁断；代码少一个状态和一个分支。
+亏损：若 contentSize.height 短暂虚高，窗口会撑大且不回缩（上限 supH - 40）。
+
+【不变】
+人点评（setScoreDesc:）+ 状态字（setSubtext:）均为 setter 事件驱动，
+全插件零轮询、无缓存、无延迟重试、无补扫。
+
+【产物】
+TomatoAutoMore_1.9.16.dylib
+MD5: 288ca2ed864068b45ce9950e1551eebd
+架构: arm64 + 真 arm64e fat，双架构 ldid ad-hoc 签名
+替换方式：巨魔注入器直接替换，无需重装 App。

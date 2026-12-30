@@ -1,0 +1,5 @@
+Package: com.local.tomatoautomore
+Name: TomatoAutoMore
+Version: 1.9.16
+Architecture: iphoneos-arm
+Description: 取消简介弹窗冻结高度改幂等重算；人点评与状态字均为 setter 事件驱动，全插件零轮询。fat dylib
